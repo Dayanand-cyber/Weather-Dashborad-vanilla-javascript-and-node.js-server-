@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  margin: 0;
+}
+
+body {
+  line-height: 1.5;
+}
+
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+:root {
+    /* Color family */
+  --color-primary-dark: #2c3e50;
+  --color-primary-light: #3498db;
+  --color-bg-main: #ecf0f1;
+  --color-bg-card: #ffffff;
+  --color-text-dark: #34495e;
+  --color-text-light: #ffffff;
+  --color-border: #bdc3c7;
+
+  /* Font Families */
+  --font-family-main: "Poppins", sans-serif;
+
+  /* Spacing & Borders */
+  --spacing-unit: 1rem;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+}
+
+body{
+    background-color: var(--color-bg-main);
+    color:var(--color-text-dark);
+    font-family: var(--font-family-main);
+}
+
+header{
+    background-color: var(--color-primary-dark);
+    color:var(--color-text-light);
+    padding:var(--spacing-unit) calc(var(--spacing-unit)*2);
+    text-align: center;
+}
+
+main{
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap:calc(var(--spacing-unit)*2);
+    padding:calc(var(--spacing-unit)*2)
+}

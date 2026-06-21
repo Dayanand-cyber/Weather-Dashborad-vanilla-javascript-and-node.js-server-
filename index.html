@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="title">Live Weather Dashboard</h1>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <form>
+                <input type="text" placeholder="Enter the city name">
+                <button type="submit">Search</button>
+            </form>
+        </section>
+        <section id="current-weather" class="current-weather-section">
+            <h2 class="city-name-data">City Name:(data)</h2>
+            <div class="weather-data">
+                <p id="temperture">Temperture:--</p>
+                <p id="humidity">Humidity:--</p>
+                <p id="wind-speed">Wind Speed:--</p>
+            </div>
+        </section>
+        <section id="forcast" class="forcast-section">
+            <h2>5 Day Forcast</h2>
+            <div id="forcast-container" class="forcast-cards-container">
+                
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
