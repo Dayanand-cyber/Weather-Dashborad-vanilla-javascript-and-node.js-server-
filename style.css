@@ -78,7 +78,8 @@ main{
   padding: var(--spacing-unit);
   border-color:1px solid var(--color-border);
   border-radius: var(--border-radius-sm);
-  transition: border-color .15s ease-in-out,box-shodow .15s ease-in-out;
+  transition: border-color .15s ease-in-out,
+  box-shadow .15s ease-in-out;
 }
 
 .search-section input:focus{
@@ -136,9 +137,11 @@ main{
   margin-bottom: var(--spacing-unit);
 }
 
-.forcast-card-container{
+.forcast-cards-container{
   display: flex;
+  flex-direction: row;
   gap:var(--spacing-unit) ;
+  justify-content: space-evenly;
 }
 
 .forcast-card{
