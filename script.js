@@ -1,6 +1,10 @@
 const searchFormEl = document.querySelector("#search-form");
 const searchInputEl = document.querySelector("#search-input");
 
+const loaderEL = document.querySelector("#loader");
+
+const errorMessageEl = document.querySelector("#error-container");
+
 const cityNameEl = document.querySelector("#city-name");
 const tempertureEl = document.querySelector("#temperture");
 const humidityEl = document.querySelector("#humidity");
@@ -19,7 +23,6 @@ function displayCurrentWeather(data) {
 }
 
 function displayForcast(forcastList) {
-  forcastContainerEl.innerHTML = " ";
   for (let i = 0; i < forcastList.length; i += 8) {
     const dailyForcast = forcastList[i];
 
@@ -50,8 +53,22 @@ function displayForcast(forcastList) {
 
 const API_KEY = "ece51ceff25ef4437c236b387ac2f50f";
 
+function cleanUp() {
+  cityNameEl.textContent = "";
+  tempertureEl.textContent = "";
+  humidityEl.textContent = "";
+  windspeedEl.textContent = "";
+  forcastContainerEl.innerHTML = " ";
+}
+
 async function fetchWeather(city) {
   try {
+    errorMessageEl.classList.add("hidden");
+
+    cleanUp();
+
+    loaderEL.classList.remove("hidden");
+
     const apiURL = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
     const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${API_KEY}&units=metric`;
 
@@ -71,6 +88,13 @@ async function fetchWeather(city) {
     displayForcast(forcastDate.list);
   } catch (error) {
     console.error("could not find the city or api failed to fetch", error);
+
+    errorMessageEl.textContent =
+      "Sorry, the city could not be found. Please check your spelling and try again.";
+
+    errorMessageEl.classList.remove("hidden");
+  } finally {
+    loaderEL.classList.add("hidden");
   }
 }
 
