@@ -191,3 +191,47 @@ main{
   margin-bottom: 1rem;
   text-align: center;
 }
+
+.main-layout{
+  display: flex;
+  flex-wrap:wrap ;
+  gap: 2rem;
+}
+
+.sidebar{
+  flex:1;
+  min-width: 250px;
+}
+
+.weather-display{
+  flex: 3;
+}
+
+#history-section h2{
+  margin-top: 1.5rem;
+  padding:0.5rem;
+  border: 2px solid #eee;
+}
+
+#history-container{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.history-btn{
+  width: 100%;
+  padding: 0,75rem;
+  font-size: 1rem;
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color .2s ease-in-out;
+}
+
+.history-btn:hover{
+  background-color: #e0e0e0;
+}
