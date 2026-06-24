@@ -78,11 +78,9 @@ function saveCityToHistory(city) {
   }
 
   localStorage.setItem("weatherHistory", JSON.stringify(history));
-  
+
   renderHistory();
 }
-
-const API_KEY = "ece51ceff25ef4437c236b387ac2f50f";
 
 function cleanUp() {
   cityNameEl.textContent = "";
@@ -98,23 +96,17 @@ async function fetchWeather(city) {
     cleanUp();
     loaderEL.classList.remove("hidden");
 
-    const apiURL = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
-    const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${API_KEY}&units=metric`;
+    const response = await fetch(`/api/weather/${city}`);
 
-    const responses = await Promise.all([fetch(apiURL), fetch(forecastUrl)]);
-
-    for (const response of responses) {
-      if (!response.ok) {
-        throw new Error("city name not found or api error");
-      }
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || "An unknown error occurred.");
     }
 
-    const [weatherDate, forcastDate] = await Promise.all(
-      responses.map((response) => response.json()),
-    );
+    const { currentWeather, forcastWeather } = await response.json();
 
-    displayCurrentWeather(weatherDate);
-    displayForcast(forcastDate.list);
+    displayCurrentWeather(currentWeather);
+    displayForcast(forcastWeather.list);
     saveCityToHistory(city);
   } catch (error) {
     console.error("could not find the city or api failed to fetch", error);
@@ -133,17 +125,18 @@ async function fetchWeatherByCords(lat, lon) {
     cleanUp();
     loaderEL.classList.remove("hidden");
 
-    const apiURL = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}`;
-
-    const response = await fetch(apiURL);
+    const response = await fetch(`/api/weather/coords?lat=${lat}&lon=${lon}`);
 
     if (!response.ok) {
-      throw new Error("latitude and longitude couldn't find the city");
+      const errorData = await response.json();
+      throw new Error(errorData.error || "An unknown error occurred.");
     }
 
-    const peresentWeatherData = await response.json();
+    const { currentWeather, forcastWeather } = await response.json();
 
-    displayCurrentWeather(peresentWeatherData);
+    displayCurrentWeather(currentWeather);
+    displayForcast(forcastWeather.list);
+    saveCityToHistory(currentWeather.name);
   } catch (error) {
     console.error("error:", error);
   } finally {
