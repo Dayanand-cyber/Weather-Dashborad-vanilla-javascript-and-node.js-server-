@@ -62,18 +62,21 @@ header{
 }
 
 main{
-    display: grid;
+    /* display: grid;
     grid-template-columns: 300px 1fr;
     gap:calc(var(--spacing-unit)*2);
     padding:calc(var(--spacing-unit)*2);
 
+    max-width: 1200px;
+    margin-inline: auto; */
+    padding:calc(var(--spacing-unit)*2);
     max-width: 1200px;
     margin-inline: auto;
 }
 
 
 
-.search-section input{
+#search-section input{
   width: 100%;
   padding: var(--spacing-unit);
   border-color:1px solid var(--color-border);
@@ -82,13 +85,13 @@ main{
   box-shadow .15s ease-in-out;
 }
 
-.search-section input:focus{
+#search-section input:focus{
   outline: none;
   border-color: var(--color-primary-light);
   box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
 }
 
-.search-section button{
+#search-section button{
   display: block;
   width: 100%;
   margin-top: var(--spacing-unit);
@@ -99,9 +102,10 @@ main{
   border-radius: var(--border-radius-sm);
   cursor: pointer;
   transition: background-color .15s ease-in-out;
+  transition: background-color 0.2s ease-in-out;
 }
 
-.search-section button:hover{
+#search-section button:hover{
   background-color: var(--color-primary-dark);
 }
 
@@ -176,10 +180,15 @@ main{
   color:#555;
   text-align: center;
   padding: 2rem 0;
+   opacity: 1; /* By default, when not hidden, it's fully visible. */
+  transition: opacity 0.4s ease-in-out;
 }
 
 .hidden{
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  /* This prevents the invisible element from being clickable. */
+  pointer-events: none;
 }
 
 .error-message{
@@ -190,6 +199,8 @@ main{
   padding: 1rem;
   margin-bottom: 1rem;
   text-align: center;
+   opacity: 1; /* By default, when not hidden, it's fully visible. */
+  transition: opacity 0.4s ease-in-out;
 }
 
 .main-layout{
@@ -230,8 +241,46 @@ main{
   cursor: pointer;
   text-align: center;
   transition: background-color .2s ease-in-out;
+  transition: background-color 0.2s ease-in-out;
 }
 
 .history-btn:hover{
   background-color: #e0e0e0;
+}
+
+/* Responsive desgin */
+@media screen and (max-width:768px){
+html{
+  font-size: 15px;
+}
+
+.main-layout{
+  gap:1.5rem;
+}
+
+}
+
+@media screen and (max-width:600px){
+.main-layout{
+  flex-direction: column;
+  gap:2rem;
+}
+html{
+  font-size: 14px;
+}
+
+header h1{
+  font-size: 2rem;
+  text-align: center;
+}
+
+body{
+  padding: 1rem;
+}
+
+#forcast-container {
+    flex-direction: column;
+    align-items: center; 
+    gap: 1rem;
+}
 }
